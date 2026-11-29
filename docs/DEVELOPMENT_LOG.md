@@ -453,3 +453,10 @@ Verified: tsc, lint and build clean; at 360/390/768/1024/1440 px every label sta
 **Files:** `sections/OutcomesSection.tsx`, `sections/GridMethodSection.tsx` (visual wrapper + `relative z-10` on the existing content), two new images, README (new "Section visuals" subsection).
 **Unchanged:** all copy, headings, GRID illustration, record grid, other sections.
 **Verified:** tsc, lint, build clean; images load with no failed requests at 1440, 820 and 390 px; no horizontal overflow; screenshots show text readable and illustration intact. Not checked: the live site, real devices, Lighthouse. The two screenshots referenced in the brief did not arrive (only the earlier host photos), so sections were located from the code.
+
+---
+
+## Entry 020 — Selar registration connected (2026-11-29)
+`CONFIRMED_SELAR_URL = https://selar.com/hfec0u1hbi` is now the default for `SELLAR_SIGN_UP_URL` (`src/config/site.ts`); env override kept. Every `signUp` CtaButton (11 placements, desktop and mobile menu included) now links to Selar in a new tab with `rel="noopener noreferrer"`; the in-page "pending" fallback no longer triggers. No component, style, pricing, copy or other-CTA changes. Files: `src/config/site.ts`, `docs/HANDOVER.md`, this log.
+**Verified:** tsc, lint, build clean. Rendered DOM at 1440 and 390 px (menu open): all Sign Up anchors = Selar URL, target=_blank, rel set; Start Here = Google Form; Chat with Us and the two retained Make an Enquiry buttons = wa.me/2348052110631 with the approved encoded message; no Make an Enquiry beside Chat with Us in How to Join. Selar page fetched (WebFetch): resolves to "The Goal Grid Project" by Bolaji Babalola. Not done: a real-browser click-through to Selar checkout (the sandbox cannot reach it), live-site check.
+**Issue:** Selar shows no instalment option (see HANDOVER §0c).

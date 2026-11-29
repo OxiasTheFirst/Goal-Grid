@@ -4,6 +4,10 @@
 
 > **Earlier state (2026-11-20, cinematic pass 2).** Sections 1–2 below describe the earlier (pass 1) build and are kept for history. **Section 7 is authoritative** for what exists now, what was verified, and what is still open.
 
+## 0c. Selar registration connected (2026-11-29)
+All **Sign Up** CTAs (header desktop and mobile menu, hero, What You'll Gain, inclusions, pricing, how-to-join, final CTA, footer) resolve through `resolveCta("signUp")` to `https://selar.com/hfec0u1hbi` (default in `src/config/site.ts`; `NEXT_PUBLIC_SELLAR_SIGN_UP_URL` can override). Opens in a new tab with `rel="noopener noreferrer"`. Start Here (Google Form), Chat with Us and Make an Enquiry (WhatsApp, approved message) are unchanged. This supersedes the "Sellar URL pending" notes below.
+**Selar page facts (read 2026-11-29):** product "The Goal Grid Project" by Bolaji Babalola, ticket / general admission online event, 4 Jan to 28 Mar 2027, shown at $37.63 (discounted from $56.45), no payment plan or instalment option visible, "full event information shared after purchase". The site advertises ₦50,000 / ₦60,000 instalment; the instalment option is NOT visible on Selar. The client must configure it there (or confirm another arrangement); the site copy was not changed. Note the platform is spelled "Selar"; one visible line in `landing-page-data.ts` (How to join, Sign Up description) still says "Sellar".
+
 ## 0b. SEO handover (2026-11-25)
 
 **Final metadata.** Title: "Goal Grid: 12-Week Goal Execution & Accountability Programme". Description: "A 12-week goal execution programme for business owners and career professionals: turn goals into daily action with the GRID method and group accountability." All SEO strings live in `siteConfig.seo` (`src/config/site.ts`); canonical `https://www.goalgridproject.com/` via `metadataBase` + `alternates.canonical`. Single-page site, so one route, one sitemap URL.

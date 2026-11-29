@@ -5,13 +5,13 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * CTA DESTINATIONS (Phase 2)
  *
- *   Sign Up       → Sellar registration/store page      → SELLAR_SIGN_UP_URL        (PENDING)
+ *   Sign Up       → Selar product page (register + pay)  → SELLAR_SIGN_UP_URL        (CONFIRMED)
  *   Start Here    → Google Form (name, email, WhatsApp,
  *                   business goals)                     → GOOGLE_FORM_START_HERE_URL (CONFIRMED)
  *   Chat with Us  → WhatsApp, general conversation      → getWhatsAppUrl("chat")
  *   Make an Enquiry → WhatsApp, enquiry-specific text   → getWhatsAppUrl("enquiry")
  *
- * Start Here is CONFIRMED (forms.gle link below). Sign Up (Sellar) is still PENDING: no URL has been supplied. Both are read from
+ * Start Here (forms.gle) and Sign Up (Selar) are both CONFIRMED. Both are read from
  * environment variables so they can be set on the host without a code change:
  *
  *   NEXT_PUBLIC_SELLAR_SIGN_UP_URL
@@ -22,8 +22,11 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-/** PENDING: Sellar registration/store URL. Set NEXT_PUBLIC_SELLAR_SIGN_UP_URL (or paste the URL here). */
-export const SELLAR_SIGN_UP_URL: string = process.env.NEXT_PUBLIC_SELLAR_SIGN_UP_URL?.trim() ?? "";
+/** CONFIRMED by the client (29 Nov 2026): the Selar product page for registration and payment. */
+const CONFIRMED_SELAR_URL = "https://selar.com/hfec0u1hbi";
+
+/** Sign Up → Selar. Defaults to the confirmed product page; NEXT_PUBLIC_SELLAR_SIGN_UP_URL can override. */
+export const SELLAR_SIGN_UP_URL: string = process.env.NEXT_PUBLIC_SELLAR_SIGN_UP_URL?.trim() || CONFIRMED_SELAR_URL;
 
 /** CONFIRMED by the client (25 Nov 2026): the Start Here Google Form. */
 const CONFIRMED_GOOGLE_FORM_URL = "https://forms.gle/2dVD5c3uECsYw8r88";
